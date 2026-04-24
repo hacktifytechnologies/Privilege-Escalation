@@ -1,0 +1,16 @@
+id: t1098-004-ssh-authorized-keys
+name: T1098.004 SSH Authorized Keys Setup
+description: Creates a world-writable pubkey sync directory for T1098.004
+tactic: privilege-escalation
+technique_id: T1098
+technique_name: Account Manipulation
+sub_technique: "SSH Authorized Keys"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Privilege-Escalation /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1098.004-SSH-Authorized-Keys/setup.sh
+    payloads: []
+    parsers: []
