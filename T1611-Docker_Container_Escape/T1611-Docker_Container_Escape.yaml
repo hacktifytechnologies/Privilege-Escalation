@@ -1,0 +1,16 @@
+id: t1611-docker-container-escape
+name: T1611 Escape to Host Setup
+description: Builds a privileged Docker container for T1611 escape challenge
+tactic: privilege-escalation
+technique_id: T1611
+technique_name: Escape to Host
+sub_technique: ""
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Privilege-Escalation /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1611-Docker-Container-Escape/setup.sh
+    payloads: []
+    parsers: []
