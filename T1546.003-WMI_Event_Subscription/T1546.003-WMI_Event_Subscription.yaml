@@ -1,0 +1,16 @@
+id: t1546-003-wmi-event-subscription
+name: T1546.003 WMI Event Subscription Setup
+description: Prepares environment for WMI permanent event subscription privesc (T1546.003)
+tactic: privilege-escalation
+technique_id: T1546
+technique_name: Event Triggered Execution
+sub_technique: "Windows Management Instrumentation Event Subscription"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Privilege-Escalation "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1546.003-WMI-Event-Subscription\setup.ps1"
+    payloads: []
+    parsers: []
