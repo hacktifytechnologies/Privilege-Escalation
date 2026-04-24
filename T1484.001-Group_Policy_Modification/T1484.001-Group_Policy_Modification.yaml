@@ -1,0 +1,16 @@
+id: t1484-001-group-policy-modification
+name: T1484.001 Group Policy Modification Setup
+description: Creates a writable GPO startup scripts directory for T1484.001
+tactic: privilege-escalation
+technique_id: T1484
+technique_name: Domain or Tenant Policy Modification
+sub_technique: "Group Policy Modification"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Privilege-Escalation "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1484.001-Group-Policy-Modification\setup.ps1"
+    payloads: []
+    parsers: []
