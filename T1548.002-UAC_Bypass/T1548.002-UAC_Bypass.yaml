@@ -1,0 +1,16 @@
+id: t1548-002-uac-bypass-fodhelper
+name: T1548.002 Bypass User Account Control Setup
+description: Sets up UAC default environment and local-admin player account for T1548.002
+tactic: privilege-escalation
+technique_id: T1548
+technique_name: Abuse Elevation Control Mechanism
+sub_technique: "Bypass User Account Control"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Privilege-Escalation "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1548.002-UAC-Bypass\setup.ps1"
+    payloads: []
+    parsers: []
