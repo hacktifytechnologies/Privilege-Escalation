@@ -1,0 +1,16 @@
+id: t1574-001-dll-search-order-hijacking
+name: T1574.001 DLL Search Order Hijacking Setup
+description: Deploys a vulnerable app and writable PATH directory for T1574.001
+tactic: privilege-escalation
+technique_id: T1574
+technique_name: Hijack Execution Flow
+sub_technique: "DLL Search Order Hijacking"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Privilege-Escalation "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1574.001-DLL-Hijacking\setup.ps1"
+    payloads: []
+    parsers: []
