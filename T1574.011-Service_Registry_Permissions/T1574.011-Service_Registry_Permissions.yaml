@@ -1,0 +1,16 @@
+id: t1574-011-service-registry-permissions
+name: T1574.011 Services Registry Permissions Weakness Setup
+description: Grants player SetValue on a SYSTEM service registry key for T1574.011
+tactic: privilege-escalation
+technique_id: T1574
+technique_name: Hijack Execution Flow
+sub_technique: "Services Registry Permissions Weakness"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Privilege-Escalation "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1574.011-Service-Registry-Permissions\setup.ps1"
+    payloads: []
+    parsers: []
