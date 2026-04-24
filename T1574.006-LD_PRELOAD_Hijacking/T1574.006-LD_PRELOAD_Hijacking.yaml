@@ -1,0 +1,16 @@
+id: t1574-006-ld-preload-hijacking
+name: T1574.006 Dynamic Linker Hijacking Setup
+description: Configures sudo with env_keep for LD_PRELOAD for T1574.006
+tactic: privilege-escalation
+technique_id: T1574
+technique_name: Hijack Execution Flow
+sub_technique: "Dynamic Linker Hijacking"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Privilege-Escalation /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1574.006-LD-PRELOAD-Hijacking/setup.sh
+    payloads: []
+    parsers: []
