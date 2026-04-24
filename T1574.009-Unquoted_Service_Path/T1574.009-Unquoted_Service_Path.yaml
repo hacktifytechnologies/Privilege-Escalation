@@ -1,0 +1,16 @@
+id: t1574-009-unquoted-service-path
+name: T1574.009 Path Interception by Unquoted Path Setup
+description: Creates a service with an unquoted binary path for T1574.009
+tactic: privilege-escalation
+technique_id: T1574
+technique_name: Hijack Execution Flow
+sub_technique: "Path Interception by Unquoted Path"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Privilege-Escalation "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1574.009-Unquoted-Service-Path\setup.ps1"
+    payloads: []
+    parsers: []
