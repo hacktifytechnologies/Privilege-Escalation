@@ -1,0 +1,16 @@
+id: t1548-001-suid-sgid-abuse
+name: T1548.001 SUID and SGID Setup
+description: Clones repo and sets up a vulnerable SUID binary for T1548.001
+tactic: privilege-escalation
+technique_id: T1548
+technique_name: Abuse Elevation Control Mechanism
+sub_technique: "SUID and SGID"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Privilege-Escalation /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1548.001-SUID-SGID-Abuse/setup.sh
+    payloads: []
+    parsers: []
