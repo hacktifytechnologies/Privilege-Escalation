@@ -1,0 +1,16 @@
+id: t1055-001-dll-injection
+name: T1055.001 Dynamic-link Library Injection Setup
+description: Deploys a resident SYSTEM service and injection tools for T1055.001
+tactic: privilege-escalation
+technique_id: T1055
+technique_name: Process Injection
+sub_technique: "Dynamic-link Library Injection"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Privilege-Escalation "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1055.001-DLL-Injection\setup.ps1"
+    payloads: []
+    parsers: []
